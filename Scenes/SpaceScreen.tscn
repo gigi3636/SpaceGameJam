@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://xr0rgf2h631x"]
+
+[ext_resource type="PackedScene" uid="uid://h2lveg2ufona" path="res://Scenes/SpaceShip.tscn" id="1_8pung"]
+[ext_resource type="Texture2D" uid="uid://swbywms5hxps" path="res://icon.svg" id="2_tcba0"]
+[ext_resource type="Script" path="res://Scripts/Obstacle.cs" id="3_k302c"]
+[ext_resource type="PackedScene" uid="uid://bpd7031uvi4da" path="res://Scenes/ISS.tscn" id="4_fhcqd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vore4"]
+size = Vector2(62, 41)
+
+[node name="SpaceScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SapceShip" parent="." instance=ExtResource("1_8pung")]
+position = Vector2(574, 318)
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(168, 108)
+texture = ExtResource("2_tcba0")
+
+[node name="Icon2" type="Sprite2D" parent="."]
+position = Vector2(955, 411.5)
+scale = Vector2(1.32813, 2.14844)
+texture = ExtResource("2_tcba0")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+position = Vector2(564, 88)
+mass = 5.0
+gravity_scale = 0.0
+script = ExtResource("3_k302c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_vore4")
+
+[node name="Icon3" type="Sprite2D" parent="RigidBody2D"]
+position = Vector2(-4.41074e-06, 0.500003)
+scale = Vector2(0.484375, 0.335938)
+texture = ExtResource("2_tcba0")
+
+[node name="ISS" parent="." instance=ExtResource("4_fhcqd")]
+position = Vector2(1108, -37)

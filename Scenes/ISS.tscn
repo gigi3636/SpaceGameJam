@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://bpd7031uvi4da"]
+
+[ext_resource type="Script" path="res://Scripts/Iss.cs" id="1_lsxco"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_icrmj"]
+size = Vector2(786.5, 237.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4113m"]
+size = Vector2(60, 119)
+
+[node name="ISS" type="StaticBody2D"]
+script = ExtResource("1_lsxco")
+
+[node name="ISSHitbox" type="CollisionShape2D" parent="."]
+position = Vector2(-3.25, 4.75)
+shape = SubResource("RectangleShape2D_icrmj")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -396.0
+offset_top = -117.0
+offset_right = 391.0
+offset_bottom = 124.0
+color = Color(0.593134, 0.593134, 0.593134, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+offset_left = -29.0
+offset_top = 116.0
+offset_right = 31.0
+offset_bottom = 235.0
+color = Color(8.7598e-06, 0.773987, 0.515459, 1)
+
+[node name="RefuelArea" type="Area2D" parent="."]
+
+[node name="RefuelHitbox" type="CollisionShape2D" parent="RefuelArea"]
+position = Vector2(1, 176.5)
+shape = SubResource("RectangleShape2D_4113m")
+
+[node name="ColisionArea" type="Area2D" parent="."]
+
+[node name="DamageHitbox" type="CollisionShape2D" parent="ColisionArea"]
+position = Vector2(-3.25, 4.75)
+shape = SubResource("RectangleShape2D_icrmj")
+
+[connection signal="body_entered" from="RefuelArea" to="." method="_on_refuel_area_body_entered"]
+[connection signal="body_entered" from="ColisionArea" to="." method="_on_colision_area_body_entered"]

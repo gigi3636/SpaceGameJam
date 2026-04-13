@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3 uid="uid://h2lveg2ufona"]
+
+[ext_resource type="Script" path="res://Scripts/SpaceShip.cs" id="1_ba73f"]
+[ext_resource type="Script" path="res://Scripts/SpaceShipVisual.cs" id="2_1q1cu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdgkj"]
+size = Vector2(116, 86)
+
+[node name="SapceShip" type="RigidBody2D" node_paths=PackedStringArray("upLeftPropulsor", "upRightPropulsor", "downLeftPropulsor", "downRightPropulsor")]
+mass = 10.0
+gravity_scale = 0.0
+linear_damp_mode = 1
+angular_damp_mode = 1
+script = ExtResource("1_ba73f")
+propulsionForce = 300.0
+upLeftPropulsor = NodePath("Node2D/UpLeftPropulsor")
+upRightPropulsor = NodePath("Node2D/UpRightPropulsor")
+downLeftPropulsor = NodePath("Node2D/DownLeftPropulsor")
+downRightPropulsor = NodePath("Node2D/DownRightPropulsor")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+
+[node name="Node2D" type="Node2D" parent="."]
+scale = Vector2(0.425, 0.425)
+
+[node name="UpLeftPropulsor" type="Marker2D" parent="Node2D"]
+position = Vector2(-58, 0)
+
+[node name="UpRightPropulsor" type="Marker2D" parent="Node2D"]
+position = Vector2(0, -43)
+
+[node name="DownLeftPropulsor" type="Marker2D" parent="Node2D"]
+position = Vector2(0, 43)
+scale = Vector2(1.07146, 0.961723)
+
+[node name="DownRightPropulsor" type="Marker2D" parent="Node2D"]
+position = Vector2(58, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.425, 0.425)
+shape = SubResource("RectangleShape2D_qdgkj")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+scale = Vector2(0.425, 0.425)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-38, -43, -58, -25, -58, 24, -30, 41, 36, 40, 56, 29, 56, -20, 36, -43)
+script = ExtResource("2_1q1cu")

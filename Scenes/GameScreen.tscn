@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://d2i4y5iyv0thd"]
+
+[ext_resource type="PackedScene" uid="uid://xr0rgf2h631x" path="res://Scenes/SpaceScreen.tscn" id="1_b14kq"]
+
+[node name="GameScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="SpaceScreen" parent="." instance=ExtResource("1_b14kq")]
+layout_mode = 1
+offset_left = 3.0
+offset_top = 6.0
+offset_right = 3.0
+offset_bottom = 6.0
